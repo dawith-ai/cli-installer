@@ -45,6 +45,9 @@ install_npm() {
         fi
     fi
 }
+main() {
+# curl | bash 로 실행해도 키보드 입력을 받는다
+if [ ! -t 0 ] && { : </dev/tty; } 2>/dev/null; then exec </dev/tty; fi
 say_step "CLI Installer 설치"
 # Homebrew 설치
 if ! has brew; then
@@ -80,10 +83,10 @@ echo "[2] OpenAI Codex"
 echo "[3] Gemini CLI"
 echo "[4] 전체 설치"
 echo ""
-read -p "선택 (예: 1,2): " choice
+read -r -p "선택 (예: 1,2): " choice || true
 selected=()
-IFS=',' read -ra choices <<< "$choice"
-for item in "${choices[@]}"; do
+IFS=',' read -ra choices <<< "${choice:-}"
+for item in ${choices[@]+"${choices[@]}"}; do
     item="$(echo "$item" | xargs)"
     case "$item" in
         1) selected+=("claude") ;;
@@ -92,7 +95,7 @@ for item in "${choices[@]}"; do
         4) selected=("claude" "codex" "gemini"); break ;;
     esac
 done
-if [ ${#selected[@]} -eq 0 ]; then
+if [ -z "${selected[*]:-}" ]; then
     echo "잘못된 선택입니다."
     exit 1
 fi
@@ -116,3 +119,5 @@ echo "사용 가능한 명령어:"
 for tool in "${selected[@]}"; do
     echo " $tool"
 done
+}
+main "$@"; exit

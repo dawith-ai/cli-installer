@@ -13,6 +13,35 @@
 
 ---
 
+# 💬 가장 쉬운 방법: 앱을 깔고 말로 부탁하기
+
+이제 명령어를 외울 필요가 없습니다. 앱을 하나 깔고 한국어로 부탁하면 됩니다.
+
+1. 앱을 내려받아 로그인합니다. 하나만 고르세요.
+   - [Claude 데스크톱 앱](https://code.claude.com/docs/en/desktop-quickstart): 앱의 **Code** 탭에서 씁니다. 유료 요금제가 필요합니다.
+   - [ChatGPT 데스크톱 앱](https://developers.openai.com/codex/app): ChatGPT 계정으로 로그인합니다.
+2. 바탕화면에 빈 폴더를 하나 만들고 앱에서 엽니다.
+3. 아래 문장을 붙여넣습니다.
+
+```text
+나는 코딩을 모르는 사람이야. 이 컴퓨터에서 간단한 웹 화면을 만들 수 있게 준비해 줘.
+먼저 무엇이 이미 깔려 있는지 확인하고, 더 필요한 것이 있으면 이유를 쉬운 말로 설명해 줘.
+설치하거나 지우기 전에는 꼭 나에게 물어봐. 끝나면 잘 됐는지 직접 확인해서 알려 줘.
+```
+
+막히면 화면을 캡처해 붙이고 이렇게 말하세요.
+
+```text
+이 화면에서 멈췄어. 무슨 뜻인지 쉬운 말로 알려 주고, 내가 눌러야 할 것만 순서대로 말해 줘.
+```
+
+비밀번호와 API 키는 채팅에 붙여넣지 마세요.
+
+아래부터는 터미널에서 쓰는 CLI를 한 번에 설치하고 싶은 분을 위한 안내입니다.
+
+
+---
+
 # ✨ Features
 
 CLI Installer는 운영체제에 맞춰 필요한 개발 환경을 자동으로 구성합니다.
@@ -183,7 +212,7 @@ Windows PowerShell을 실행합니다.
 
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/dawith-ai/cli-installer/main/macos/install.sh | bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/dawith-ai/cli-installer/main/macos/install.sh)"
 ```
 
 
